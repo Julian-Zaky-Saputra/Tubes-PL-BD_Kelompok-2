@@ -1,4 +1,9 @@
+<?php /*
+ * DASHBOARD OWNER. Semua angka datang dari DashboardController (Model Laporan).
+ * Grafik batang dibuat dengan HTML+CSS biasa (tinggi batang = persentase dari nilai terbesar), tanpa library grafik.
+ */ ?>
 <?php
+// Nilai terbesar dipakai sebagai 100% untuk menghitung tinggi tiap batang/bar. Angka 1 dicampur agar tidak membagi dengan nol.
 $maxHarian = max(array_merge([1], array_map(fn($h) => (float)$h['total'], $harian)));
 $maxTerlaris = max(array_merge([1], array_map(fn($m) => (int)$m['terjual'], $terlaris)));
 $maxTersepi  = max(array_merge([1], array_map(fn($m) => (int)$m['terjual'], $tersepi)));
@@ -56,7 +61,6 @@ if ($harian) {
             <b class="num"><?= (int)$a['jumlah_hadir'] ?> hari</b></li>
       <?php endforeach; ?>
     </ul>
-    <a class="more" href="<?= url('laporan', ['tab' => 'absensi']) ?>">Lihat rekap lengkap</a>
   </section>
 </div>
 

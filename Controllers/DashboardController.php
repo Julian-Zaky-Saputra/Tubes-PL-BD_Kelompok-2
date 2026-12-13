@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
 
+/*
+ * Dashboard owner: mengumpulkan angka dari Model Laporan lalu mengirimnya ke Views/dashboard.php. Filter tanggal lewat ?dari= dan ?sampai=.
+ */
+
 class DashboardController extends BaseController
 {
     public function index(): void

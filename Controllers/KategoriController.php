@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
 
+/*
+ * Halaman Kategori (owner). Kolom 'jumlah menu' datang dari Kategori::withMenuCount().
+ */
+
 class KategoriController extends CrudController
 {
     protected string $page = 'kategori';

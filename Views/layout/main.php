@@ -1,29 +1,32 @@
+<?php /*
+ * LAYOUT OWNER: sidebar di kiri + konten di kanan. Konten halaman (variabel $content) disisipkan di <main>.
+ * Menu sidebar dibuat dari array $nav. Layout ini hanya dipakai halaman owner.
+ */ ?>
 <?php
+// Menu sidebar: kelompok => [halaman => label]. Mau menambah menu? Tambah satu baris di sini
+// (dan daftarkan halamannya di public/index.php).
 $nav = [
     'Operasional' => [
         'dashboard' => 'Ringkasan',
+        'kasir'     => 'Kasir',
+        'absensi'   => 'Absensi saya',
         'transaksi' => 'Transaksi',
-        'laporan'   => 'Laporan',
     ],
     'Data master' => [
-        'menu'     => 'Menu',
-        'kategori' => 'Kategori',
-        'pegawai'  => 'Pegawai',
-        'absensi'  => 'Absensi',
+        'menu'         => 'Menu',
+        'kategori'     => 'Kategori',
+        'pegawai'      => 'Pegawai',
+        'absensi-data' => 'Data absensi',
     ],
 ];
+// Halaman yang sedang dibuka, untuk menandai menu aktif.
 $current = $_GET['page'] ?? 'dashboard';
 ?>
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <?php require __DIR__ . '/_head.php'; ?>
   <title><?= e($title) ?> · Flavr Coffee</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="shell">
@@ -40,13 +43,16 @@ $current = $_GET['page'] ?? 'dashboard';
         <?php endforeach; ?>
       <?php endforeach; ?>
     </nav>
-    <p class="side-foot">Buka 10.00 – 01.00 WITA<br>KM 15 Karang Joang</p>
+    <div class="side-foot">
+      <?php require __DIR__ . '/_profile.php'; ?>
+    </div>
   </aside>
 
   <main class="main">
     <?php if ($flash): ?>
       <div class="flash <?= e($flash['type']) ?>" role="status"><?= e($flash['msg']) ?></div>
     <?php endif; ?>
+    <?php // Di sini isi halaman (mis. Views/dashboard.php) dimasukkan. ?>
     <?php require $content; ?>
   </main>
 </div>

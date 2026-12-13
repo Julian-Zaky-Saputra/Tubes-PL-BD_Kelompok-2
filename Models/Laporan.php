@@ -1,12 +1,18 @@
 <?php
 declare(strict_types=1);
 
+/*
+ * Model Laporan: query ringkasan (SUM, COUNT, GROUP BY). Hanya membaca, tidak mengubah data.
+ * Memakai SQL biasa karena bentuk query-nya lebih rumit daripada yang dibutuhkan Query Builder sederhana.
+ */
+
 /** Query rekap/analitik (read-only) untuk dashboard dan halaman laporan. */
 class Laporan
 {
     private PDO $db;
     public function __construct() { $this->db = Database::conn(); }
 
+    // Membuat bagian WHERE untuk filter tanggal dari-sampai (kalau diisi) beserta nilai bind-nya.
     private function range(?string $dari, ?string $sampai, string $col = 't.waktu_transaksi'): array
     {
         $w = []; $a = [];
@@ -15,6 +21,7 @@ class Laporan
         return [$w ? ' WHERE ' . implode(' AND ', $w) : '', $a];
     }
 
+    // Angka untuk kartu dashboard: jumlah struk, total penjualan, item terjual, rata-rata per struk.
     public function ringkasan(?string $dari, ?string $sampai): array
     {
         [$w, $a] = $this->range($dari, $sampai);
@@ -31,6 +38,7 @@ class Laporan
         return $r;
     }
 
+    // Total penjualan per tanggal (GROUP BY tanggal) untuk grafik batang.
     public function penjualanHarian(?string $dari, ?string $sampai): array
     {
         [$w, $a] = $this->range($dari, $sampai);
@@ -43,6 +51,7 @@ class Laporan
     }
 
     /** Peringkat menu berdasarkan jumlah terjual. LEFT JOIN supaya menu yang belum laku (0) ikut tampil. */
+    // Menu terlaris (DESC) dan tersepi (ASC). LEFT JOIN agar menu yang belum pernah terjual tetap muncul dengan jumlah 0.
     public function peringkatMenu(?string $dari, ?string $sampai, string $arah = 'DESC', int $limit = 5): array
     {
         $arah = strtoupper($arah) === 'ASC' ? 'ASC' : 'DESC';
@@ -66,6 +75,7 @@ class Laporan
     }
 
     /** Rekap absensi per pegawai (LEFT JOIN: pegawai tanpa absensi tetap tampil dengan 0). */
+    // LEFT JOIN pegawai -> absensi: pegawai tanpa absensi tetap tampil dengan 0 hari hadir.
     public function rekapAbsensi(?string $dari = null, ?string $sampai = null): array
     {
         $cond = []; $a = [];

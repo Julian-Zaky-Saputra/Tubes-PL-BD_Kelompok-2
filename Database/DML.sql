@@ -1,5 +1,6 @@
 USE db_flavr_coffee;
 
+-- DML = Data Manipulation Language: mengisi data contoh. Jalankan SETELAH DDL.sql.
 INSERT INTO kategori (id_kategori, nama_kategori) VALUES
     ('K01', 'Non Coffee'),
     ('K02', 'Top Tier Fla'),
@@ -46,23 +47,27 @@ INSERT INTO menu (id_menu, nama_menu, id_kategori, harga) VALUES
     ('M033', 'Nasi', 'K08', 7000),
     ('M034', 'Sambal', 'K08', 3000);
 
-INSERT INTO pegawai (id_pegawai, nama_pegawai, jabatan) VALUES
-    ('P001', 'M.', 'Kasir'),
-    ('P002', 'B.', 'Barista'),
-    ('P003', 'K.', 'Kitchen'),
-    ('P004', 'R.', 'Runner');
+-- Password awal: owner = owner123, karyawan = flavr123 (SEGERA ganti lewat menu Pegawai).
+INSERT INTO pegawai (id_pegawai, nama_pegawai, jabatan, username, password, role) VALUES
+    ('P001', 'M.', 'Kasir', 'kasir', 'flavr123', 'karyawan'),
+    ('P002', 'B.', 'Barista', 'barista', 'flavr123', 'karyawan'),
+    ('P003', 'K.', 'Kitchen', 'kitchen', 'flavr123', 'karyawan'),
+    ('P004', 'R.', 'Runner', 'runner', 'flavr123', 'karyawan'),
+    ('P005', 'Pemilik', 'Owner', 'owner', 'owner123', 'owner');
 
-INSERT INTO transaksi (id_transaksi, no_struk, waktu_transaksi, id_pegawai, metode_pembayaran, total, bayar, kembalian) VALUES
-    ('T001', '0000126102770079', '2026-10-27 20:21:00', 'P001', 'QRIS Statis', 17500, 17500, 0),
-    ('T002', '0000126102770080', '2026-10-27 20:28:00', 'P001', 'QRIS Statis', 12000, 12000, 0),
-    ('T003', '0000126102770081', '2026-10-27 20:29:00', 'P001', 'QRIS Statis', 15000, 15000, 0),
-    ('T004', 'SIM-001', '2026-10-25 14:10:00', 'P001', 'QRIS Statis', 40000, 40000, 0),
-    ('T005', 'SIM-002', '2026-10-25 16:45:00', 'P001', 'QRIS Statis', 43000, 43000, 0),
-    ('T006', 'SIM-003', '2026-10-26 13:05:00', 'P001', 'QRIS Statis', 49000, 49000, 0),
-    ('T007', 'SIM-004', '2026-10-26 19:30:00', 'P001', 'QRIS Statis', 42000, 42000, 0),
-    ('T008', 'SIM-005', '2026-10-26 20:15:00', 'P001', 'QRIS Statis', 30000, 30000, 0),
-    ('T009', 'SIM-006', '2026-10-27 15:20:00', 'P001', 'QRIS Statis', 40000, 40000, 0),
-    ('T010', 'SIM-007', '2026-10-27 18:40:00', 'P001', 'QRIS Statis', 31500, 31500, 0);
+-- tanggal_operasional = tanggal 'hari buka' toko (pergantian hari jam 05.00, karena toko buka 10.00-01.00).
+-- no_antrian = nomor pemesanan, mulai 1 lagi setiap hari operasional.
+INSERT INTO transaksi (id_transaksi, no_struk, waktu_transaksi, tanggal_operasional, no_antrian, id_pegawai, metode_pembayaran, total, bayar, kembalian) VALUES
+    ('T001', '0000126102770079', '2026-10-27 20:21:00', '2026-10-27', 3, 'P001', 'QRIS Statis', 17500, 17500, 0),
+    ('T002', '0000126102770080', '2026-10-27 20:28:00', '2026-10-27', 4, 'P001', 'QRIS Statis', 12000, 12000, 0),
+    ('T003', '0000126102770081', '2026-10-27 20:29:00', '2026-10-27', 5, 'P001', 'QRIS Statis', 15000, 15000, 0),
+    ('T004', 'SIM-001', '2026-10-25 14:10:00', '2026-10-25', 1, 'P001', 'QRIS Statis', 40000, 40000, 0),
+    ('T005', 'SIM-002', '2026-10-25 16:45:00', '2026-10-25', 2, 'P001', 'QRIS Statis', 43000, 43000, 0),
+    ('T006', 'SIM-003', '2026-10-26 13:05:00', '2026-10-26', 1, 'P001', 'QRIS Statis', 49000, 49000, 0),
+    ('T007', 'SIM-004', '2026-10-26 19:30:00', '2026-10-26', 2, 'P001', 'QRIS Statis', 42000, 42000, 0),
+    ('T008', 'SIM-005', '2026-10-26 20:15:00', '2026-10-26', 3, 'P001', 'QRIS Statis', 30000, 30000, 0),
+    ('T009', 'SIM-006', '2026-10-27 15:20:00', '2026-10-27', 1, 'P001', 'QRIS Statis', 40000, 40000, 0),
+    ('T010', 'SIM-007', '2026-10-27 18:40:00', '2026-10-27', 2, 'P001', 'QRIS Statis', 31500, 31500, 0);
 
 INSERT INTO detail_transaksi (id_detail, id_transaksi, id_menu, jumlah, harga_satuan, subtotal) VALUES
     ('D001', 'T001', 'M024', 1, 17500, 17500),

@@ -1,10 +1,15 @@
 <?php
 declare(strict_types=1);
 
+/*
+ * Halaman 'Data absensi' (owner): CRUD absensi untuk koreksi manual.
+ * Beda dengan AttendanceController, yang dipakai pegawai untuk absen masuk/pulang sendiri.
+ */
+
 class AbsensiController extends CrudController
 {
-    protected string $page = 'absensi';
-    protected string $judul = 'Absensi';
+    protected string $page = 'absensi-data';
+    protected string $judul = 'Data absensi';
     protected string $noun = 'absensi';
     protected string $pk = 'id_absensi';
 
@@ -31,6 +36,7 @@ class AbsensiController extends CrudController
         ];
     }
     protected function rows(): array { return (new Absensi())->withPegawai(); }
+    // Jam pulang tidak boleh lebih awal dari jam masuk.
     protected function validate(array $in): ?string
     {
         return ($in['jam_pulang'] !== '' && $in['jam_pulang'] < $in['jam_masuk']) ? 'Jam pulang tidak boleh lebih awal dari jam masuk.' : null;

@@ -1,5 +1,13 @@
+/*
+ * JAVASCRIPT UMUM (semua halaman). Isinya:
+ *   1. Dialog tambah/ubah/hapus di halaman CRUD (memakai elemen <dialog> bawaan browser).
+ *   2. Form transaksi manual: baris menu dinamis dan total otomatis.
+ *   3. Tombol lihat/sembunyikan password, jam di halaman absensi, tombol cetak, dropdown profil.
+ * Skrip tetap aman dimuat di semua halaman: setiap bagian mengecek dulu apakah elemennya ada.
+ */
 (() => {
   // ---- Dialog tambah / ubah / hapus (halaman CRUD) ----
+  // Elemen dialog; bernilai null bila halaman ini tidak punya dialog tersebut.
   const dlgForm = document.getElementById('dlg-form');
   const dlgDel = document.getElementById('dlg-del');
 
@@ -8,11 +16,16 @@
 
   if (dlgForm) {
     const form = dlgForm.querySelector('form');
+    // Membuka dialog form. Jika $row diberikan (mode ubah), isi setiap input dengan nilai data lama.
     const open = (title, id, row) => {
       form.reset();
       dlgForm.querySelector('[data-dlg-title]').textContent = title;
       form.elements['__id'].value = id || '';
-      if (row) Object.entries(row).forEach(([k, v]) => { if (form.elements[k] && k !== '__id') form.elements[k].value = v ?? ''; });
+      if (row) // Input file tidak boleh diisi lewat JavaScript (dilarang browser), jadi dilewati: kosong = gambar lama dipertahankan.
+      Object.entries(row).forEach(([k, v]) => {
+        const el = form.elements[k];
+        if (el && k !== '__id' && el.type !== 'file') el.value = v ?? '';
+      });
       dlgForm.showModal();
       const first = form.querySelector('input:not([type=hidden]), select');
       if (first) first.focus();
@@ -63,4 +76,27 @@
     trx.addEventListener('input', recalc);
     addRow();
   }
+
+  // ---- Tombol lihat/sembunyikan password ----
+  document.querySelectorAll('[data-toggle-pw]').forEach(b => b.addEventListener('click', () => {
+    const input = document.querySelector(b.dataset.togglePw);
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    b.setAttribute('aria-pressed', show);
+    b.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+    b.classList.toggle('on', show);
+  }));
+
+  // ---- Jam di halaman absensi (zona waktu WITA) ----
+  const clock = document.querySelector('[data-clock]');
+  if (clock) {
+    const tick = () => { clock.textContent = new Date().toLocaleTimeString('id-ID', { timeZone: 'Asia/Makassar', hour12: false }).replace(/:/g, '.'); };
+    tick(); setInterval(tick, 1000);
+  }
+
+  // ---- Cetak struk & dropdown profil ----
+  document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => window.print()));
+  document.addEventListener('click', e => {
+    document.querySelectorAll('details.profile[open]').forEach(d => { if (!d.contains(e.target)) d.removeAttribute('open'); });
+  });
 })();

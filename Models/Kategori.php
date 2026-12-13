@@ -9,6 +9,7 @@ class Kategori extends BaseModel
     protected array $columns = ['nama_kategori'];
 
     /** Kategori beserta jumlah menunya. */
+    // LEFT JOIN: kategori yang belum punya menu tetap tampil (jumlahnya 0). Kalau memakai JOIN biasa, kategori kosong akan hilang.
     public function withMenuCount(): array
     {
         return $this->db->query(

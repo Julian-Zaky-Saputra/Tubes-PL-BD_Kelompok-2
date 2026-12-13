@@ -1,0 +1,4 @@
+# Folder ini hanya untuk gambar. Cegah file PHP dijalankan dari sini (jika memakai Apache/XAMPP).
+<FilesMatch "\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>
